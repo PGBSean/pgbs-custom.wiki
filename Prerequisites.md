@@ -14,7 +14,7 @@ During the making of the README.md file, I forgot to mention the steps you need 
 
 > If you're using Linux, use the GParted software, or dd? I don't know.
 
-+ Prep a blank USB or an external hard drive.
++ Prep a blank USB or an external hard drive for OpenCore EFI
 > I recommend an external hard drive (HDD) over USB as they often worn out pretty fast, and it is SLOW.
 
 > If you still want to use an USB, good luck, as sometimes it will stuck on "About a minute remaining" when downloading macOS.
@@ -32,4 +32,13 @@ During the making of the README.md file, I forgot to mention the steps you need 
 + CSM/Legacy Boot **OFF**
 + Fastboot **OFF**
 
-__still in construction..__
+3. Tweaks some settings in the OCEFI
+1. ACPI:
++ Replace the SSDT-USBX.aml with the prebuilt from [here](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/extra-files/compiled/SSDT-EC-USBX-DESKTOP.aml)
+2. Kexts:
++ Remove USBMap.kext or USB mapped related kext and leave it there, or replace with the one you already mapped from Windows.
+3. config.plist
++ Remove security features like SecureBootModel, ApECID, Vault for a successful boot.
++ Change the logging properties like AppleDebug, Target, boot-args so that when you're troubleshooting, you have a log file in the root directory of your EFI folder.
+
+
